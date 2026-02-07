@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suika Game Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Poly-decomp for concave shapes -->
+    <script src="https://cdn.jsdelivr.net/npm/poly-decomp@0.3.0/build/decomp.min.js"></script>
+    <!-- Matter.js Physics Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <!-- 全体を中央に寄せるためのラッパー -->
+    <div id="game-wrapper">
+        <!-- 左サイド：シャッフル -->
+        <div id="shuffle-btn-container">
+            <button id="shuffle-btn" title="Shuffle current fruit"></button>
+            <div id="shuffle-count">3</div>
+        </div>
+
+        <!-- メイン：ゲーム枠 -->
+        <div id="game-container">
+            <div id="game-over-countdown" class="hidden"></div>
+            <div id="game-over-screen" class="hidden">
+                <h1>GAME OVER</h1>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="retry-btn">Retry</button>
+            </div>
+        </div>
+
+        <!-- 右サイド：スコアと予告 -->
+        <div id="side-ui">
+            <div id="score-board">Score: <span id="score">0</span></div>
+            <div id="high-score-board">Best: <span id="high-score">0</span></div>
+            <div id="next-fruit-container">
+                <span>Next:</span>
+                <div id="next-fruit-display"></div>
+            </div>
+            <div id="size-chart-container">
+                <!-- 種類と大きさのガイド -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pythonで生成される形状データ -->
+    <script src="vertices.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
