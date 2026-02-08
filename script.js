@@ -32,6 +32,32 @@ let bigSuccessSound = new Audio('sound/big_success.mp3');
 let gameoverSound = new Audio('sound/gameover.mp3');
 bgm1.loop = bgm2.loop = true;
 let isBgmStarted = false, isBgm2Active = false;
+let masterVolume = 0.5; // 初期音量50%
+
+// すべての音声の音量を設定する関数
+function setMasterVolume(volume) {
+    masterVolume = volume;
+    bgm1.volume = volume;
+    bgm2.volume = volume;
+    dropSound.volume = volume;
+    mergeSound.volume = volume;
+    bigSuccessSound.volume = volume;
+    gameoverSound.volume = volume;
+
+    // 音量アイコンの更新
+    const icon = document.getElementById('volume-icon');
+    if (icon) {
+        if (volume === 0) {
+            icon.textContent = '🔇';
+        } else if (volume < 0.3) {
+            icon.textContent = '🔈';
+        } else if (volume < 0.7) {
+            icon.textContent = '🔉';
+        } else {
+            icon.textContent = '🔊';
+        }
+    }
+}
 
 function startBgm() {
     if (isBgmStarted) return;
@@ -237,7 +263,7 @@ function startGame() {
 
     gameContainer.addEventListener('contextmenu', (e) => e.preventDefault());
     document.getElementById('retry-btn').onclick = () => location.reload();
-    
+
     document.getElementById('shuffle-btn').onclick = (e) => {
         e.stopPropagation(); startBgm();
         if (!canDrop || isGameOver || shuffleCount <= 0) return;
@@ -247,6 +273,18 @@ function startGame() {
         updateCursorVisual();
         if (shuffleCount <= 0) document.getElementById('shuffle-btn').disabled = true;
     };
+
+    // 音量調整スライダーのイベントリスナー
+    const volumeSlider = document.getElementById('volume-slider');
+    if (volumeSlider) {
+        // 初期音量を設定
+        setMasterVolume(volumeSlider.value / 100);
+
+        volumeSlider.addEventListener('input', (e) => {
+            const volume = e.target.value / 100;
+            setMasterVolume(volume);
+        });
+    }
 }
 
 function initCursorFruit() {
